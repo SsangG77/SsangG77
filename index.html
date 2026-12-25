@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>차상진 포트폴리오</title>
+<meta name="description" content="iOS 개발자 차상진의 포트폴리오. 직접 만든 아이폰 앱과 경력 소개.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light;--ink:#111}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#ff5a36;color:var(--ink);font:500 17px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section{position:relative;overflow:hidden}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+h2{font-size:clamp(40px,8vw,68px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+p{text-wrap:pretty}
+.d{text-wrap:balance;font-size:clamp(18px,2.2vw,22px);line-height:1.45;font-weight:600;margin-top:14px;max-width:24em}
+.t{font-size:15px;margin-top:20px;max-width:30em}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:22px;border-radius:99px;background:#111;color:#fff;font-weight:700;text-decoration:none}
+.phone{border:9px solid #0a0a0a;border-radius:44px;overflow:hidden;background:#0a0a0a}
+.phone img{width:100%}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em;font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1.1;letter-spacing:-.03em;margin-top:28px}
+.big s{opacity:.55;font-weight:600;text-decoration-thickness:3px}
+.cap{font-size:15px;font-weight:600;margin-top:4px}
+
+/* 다이나믹 아일랜드 모양 메뉴 */
+#isle{position:fixed;z-index:9;box-shadow:0 0 0 1px #ffffff38;top:10px;left:50%;transform:translateX(-50%);width:min(212px,100% - 40px);background:#000;color:#fff;border-radius:24px;overflow:hidden;transition:width .35s cubic-bezier(.3,1.3,.5,1)}
+#isle.open{width:min(360px,100% - 24px);border-radius:32px}
+#isle button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr 28px;align-items:center;gap:8px;width:100%;height:48px;padding:0 12px;font-weight:700;font-size:15px;text-align:center}
+#isle button:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:24px}
+#isle button img{width:28px;height:28px;border-radius:7px}
+#isle button svg{display:block;width:28px;height:28px}
+#isle circle{fill:none;stroke-width:4}
+#isle ul{display:none;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding:8px 14px 20px}
+#isle.open ul{display:grid}
+#isle li a{display:block;text-align:center;text-decoration:none;font-size:13px;line-height:1.3;font-weight:600}
+#isle li img{width:52px;height:52px;border-radius:12px;margin:0 auto 5px}
+
+/* 첫 화면 */
+#home{background:#ff5a36;padding-top:88px}
+#home .w{display:grid;gap:30px}
+h1{font-size:clamp(88px,27vw,230px);line-height:.95;font-weight:800;letter-spacing:-.06em;margin-left:-.04em}
+#home p{text-wrap:pretty}
+.d{text-wrap:balance;font-size:clamp(20px,2.6vw,28px);margin-top:12px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 14px}
+.apps a{display:block;text-decoration:none;text-align:center;font-size:13px;font-weight:700;line-height:1.3}
+.apps img{width:100%;border-radius:23%;margin-bottom:7px;transition:transform .2s}
+.apps span{display:block;margin-inline:-10px;white-space:nowrap;letter-spacing:-.03em}
+.apps a:hover img{transform:scale(1.06)}
+.road{position:relative;height:104px;margin-top:26px;border-bottom:14px solid #101d33}
+.tr{position:absolute;bottom:-3px;left:0;width:120px;aspect-ratio:24/18;animation:go 22s linear infinite}
+@keyframes go{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 20px))}}
+.px{position:relative;aspect-ratio:24/18}
+.px i,.tr i{position:absolute;inset:0;background:url(trucks.png) 0 0/3900% 300%;image-rendering:pixelated}
+
+/* Waito */
+#waito{background:#101d33;color:#f3efe4;padding:72px 0 0}
+#waito .scr{background:#fdecd0;padding-top:52px;margin-top:52px}
+#waito h2,#waito .big,#waito .mix button{font-family:Galmuri,Pretendard,sans-serif;font-weight:400;letter-spacing:0}
+#waito .go{background:#f3efe4;color:#101d33}
+#waito .w{display:grid;gap:36px}
+.mix{text-align:center}
+.mix .px{width:min(100%,420px);margin:0 auto}
+.mix button{border:0;cursor:pointer;background:#e9a835;color:#101d33;font-size:20px;min-height:54px;padding:0 26px;margin-top:4px}
+.mix button:active{transform:translateY(3px)}
+.mix p{font-size:15px;margin-top:12px}
+#waito .scr{display:grid;justify-items:center}
+#waito .lock{width:min(100% - 40px,430px);border-radius:7.6%/19.2%;box-shadow:0 10px 24px #0006;position:relative;z-index:1;margin-bottom:-56px}
+#waito .phone{width:min(82%,340px);border-bottom:0;border-radius:44px 44px 0 0;padding-top:52px;background:#0d1a26;border-color:#05080d}
+
+/* Token Island */
+#token{background:#ffd12e;padding:76px 0 80px}
+#token .pill{border-radius:999px;width:min(100%,620px);box-shadow:7px 7px 0 #111}
+#token .w{display:grid;gap:34px}
+#token .tag{display:inline-block;background:#ff6a5e;border:3px solid #111;border-radius:12px;padding:5px 14px;font-weight:800;transform:rotate(-3deg);margin-top:22px}
+#token .phone{width:min(86%,330px);margin:0 auto;border-width:4px;border-radius:34px;box-shadow:9px 9px 0 #111}
+
+/* Notion Mind */
+#mind{background:#66a2f3;padding:76px 0 84px}
+#mind .w{display:grid;gap:44px}
+#mind .go{border-radius:14px;box-shadow:0 5px 0 #fff}
+#mind .pic img{width:min(100%,540px);margin:0 auto;border:8px solid #000;border-radius:34px;background:#000}
+
+/* Brawlytics */
+#brawl{background:linear-gradient(90deg,#b6fdb4 50%,#fdb0fd 50%);padding:76px 0 0;text-align:center}
+#brawl h2{font-family:"Black Han Sans",Pretendard,sans-serif;font-weight:400;font-size:clamp(52px,15vw,150px);letter-spacing:-.01em}
+#brawl .d{margin-inline:auto}
+#brawl .two{height:min(72vw,660px);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:36px;max-width:900px;margin-inline:auto}
+#brawl .phone{width:88%;margin:0 auto;border:0;padding:6px 6px 0;--r:clamp(26px,4.6vw,56px);border-radius:var(--r) var(--r) 0 0}
+#brawl .phone img{border-radius:calc(var(--r) - 6px) calc(var(--r) - 6px) 0 0}
+#brawl .two>:last-child{margin-top:34px}
+
+/* 우산 이슈 */
+#rain{background:linear-gradient(150deg,#7a95ee,#ced1d8);color:#0a2468;padding:72px 0 44px}
+#rain .w{display:grid}
+#rain .umb{width:min(82%,460px);margin:14px auto -34px}
+#rain .go{background:#0c2a78}
+#rain .hrs{width:min(100%,440px);border-radius:6.6%/12.4%;position:relative}
+
+/* 작은 앱 셋 */
+#more{display:grid}
+#more article{display:grid;grid-template-columns:1fr 42%;gap:18px;padding:76px 20px 48px;align-items:start}
+#more h3{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+#more p{font-size:16px;line-height:1.45;margin-top:10px}
+#more article>img{width:100%;border-radius:16px}
+#ix{background:#000;color:#fff}#ix .go{background:#4a57f2}
+#ss{background:#2d3a5d;color:#fff}#ss .go{background:#d5d29c;color:#1c2540}
+#eg{background:#f2d9c4;color:#2a1a12}#eg .go{background:#2a1a12}
+
+/* 경력 */
+#work{background:#fff;padding:80px 0}
+#work li{display:grid;gap:2px;padding:22px 0;border-top:3px solid #111}
+#work ul{margin-top:30px}
+#work time{font-weight:700;font-size:16px;color:#d5330f}
+#work b{font-size:clamp(23px,3.4vw,34px);line-height:1.25;font-weight:800;letter-spacing:-.02em}
+#work a{text-underline-offset:4px}
+
+footer{background:#ff5a36;padding:64px 0 72px}
+footer a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font-size:clamp(30px,6.5vw,60px);line-height:1.1;font-weight:800;letter-spacing:-.03em;text-decoration:none;border-bottom:3px solid #111}
+footer svg{width:.7em;height:.7em;flex:none}
+footer small{display:block;font-size:17px;line-height:1.4;font-weight:600;letter-spacing:0;margin-top:4px;user-select:text}
+
+@media(min-width:820px){
+ h1{font-size:clamp(130px,17vw,218px)}
+ #home .w{grid-template-columns:1.1fr 1fr;align-items:center;gap:60px;min-height:min(620px,78vh)}
+ .apps{gap:30px 26px}.apps a{font-size:15px}
+ .road{height:140px}.tr{width:170px}
+ #waito{padding:0;display:grid;grid-template-columns:1fr 1fr}
+ #waito .w{width:auto;margin:0 40px 0 max(20px,50vw - 590px);padding:110px 0 80px}
+ #waito .mix{text-align:left}.mix .px{margin:0}
+ #waito .scr{margin:0;padding-top:110px;align-content:end}
+ #waito .phone{width:380px}
+ #token,#mind,#brawl,#rain{padding-top:110px}
+ #token .w{grid-template-columns:1.3fr 1fr;align-items:center;gap:60px;padding-bottom:30px}
+ #mind{padding-bottom:110px}#mind .w{grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+ #rain{padding-bottom:100px}#rain .w{grid-template-columns:1fr 1fr;gap:40px 60px;align-items:end}#rain .umb{width:100%;grid-column:2;grid-row:1/3;margin:0;align-self:center}
+ #more{grid-template-columns:repeat(3,1fr)}
+ #more article{grid-template-columns:1fr;padding:92px 36px 0;align-content:space-between;height:760px}
+ #more article>img{border-radius:22px 22px 0 0;max-height:430px;object-fit:cover;object-position:top}
+ #work li{grid-template-columns:260px 1fr;align-items:baseline;padding:28px 0}
+ #work li p{grid-column:2}
+}
+@media(max-width:345px){.apps span,#isle li a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#isle,.apps img{transition:none}.tr{animation:none;transform:translateX(calc(var(--n)*26vw + 12px))}}
+</style>
+</head>
+<body>
+<nav id="isle" aria-label="앱 바로가기"><button id="isleBtn" aria-expanded="false" aria-controls="isleList"><img id="isleImg" src="i-waito.webp" alt=""><span id="isleName">차상진</span><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" stroke="#444"/><circle id="ring" cx="14" cy="14" r="10" stroke="#ff5a36" pathLength="100" stroke-dasharray="0 100" stroke-linecap="round" transform="rotate(-90 14 14)"/></svg></button><ul id="isleList"></ul></nav>
+
+<main>
+<section id="home">
+ <div class="w">
+  <div><h1>차상진</h1><p class="d">iOS 개발자, 실무 3년.<br>직접 만들어 App Store에 올린 앱 7개.</p></div>
+  <div class="apps" id="apps"></div>
+ </div>
+ <div class="road" id="road" aria-hidden="true"></div>
+</section>
+
+<section id="waito">
+ <div class="w">
+  <div>
+   <h2>Waito</h2>
+   <p class="d">택배가 어디쯤인지 잠금화면과 다이나믹 아일랜드에 띄우는 앱</p>
+   <p class="big"><s>3시간</s> 10분 이내</p><p class="cap">배송 알림 지연 시간</p>
+   <p class="t">SwiftUI, ActivityKit, WidgetKit, StoreKit 2<br>서버는 Node.js, TypeScript, SQLite</p>
+   <a class="go" href="https://apps.apple.com/kr/app/waito-%ED%83%9D%EB%B0%B0%EC%A1%B0%ED%9A%8C-%EB%B0%B0%EC%86%A1%EC%A1%B0%ED%9A%8C-%EC%B6%94%EC%A0%81/id6767759105">App Store에서 보기</a>
+  </div>
+  <div class="mix"><div class="px" id="mix" role="img" aria-label="앱에 들어 있는 픽셀 트럭"></div><button id="mixBtn">트럭 섞기</button><p>2만 가지 넘는 조합, 앱에 실제로 있는 부품</p></div>
+ </div>
+ <div class="scr"><img class="lock" src="waito-lock.webp" width="700" height="277" alt="잠금화면에 뜬 택배 두 건의 배송 단계"><div class="phone"><img src="waito-list.webp" width="640" height="1022" alt="Waito 택배 목록 화면"></div></div>
+</section>
+
+<section id="token">
+ <div class="w">
+  <div>
+   <img class="pill" src="ti-pill.webp" width="616" height="111" alt="다이나믹 아일랜드에 뜬 Claude 사용률, 5시간 72%와 7일 41%">
+   <p class="tag">App Store 심사 중</p>
+   <h2 style="margin-top:16px">Token Island</h2>
+   <p class="d">AI 사용 한도가 얼마나 남았는지 다이나믹 아일랜드에 띄우는 앱</p>
+   <p class="t">Claude, Gemini, Codex, Grok, Cursor 지원</p>
+  </div>
+  <div class="phone"><img src="ti-usage.webp" width="414" height="858" alt="Token Island 사용량 화면"></div>
+ </div>
+</section>
+
+<section id="mind">
+ <div class="w">
+  <div>
+   <h2>Notion Mind</h2>
+   <p class="d">Notion 데이터베이스의 연결을 그래프로 펼쳐 보는 앱</p>
+   <p class="big"><s>2.3초</s> 1.2초</p><p class="cap">첫 화면 불러오는 시간</p>
+   <p class="t">UIKit, RxSwift, 클린 아키텍처</p>
+   <a class="go" href="https://apps.apple.com/kr/app/notion-mind/id6744064353">App Store에서 보기</a>
+  </div>
+  <div class="pic"><img src="nm-up2.webp" width="860" height="975" alt="Notion 페이지가 선으로 이어진 그래프 화면"></div>
+ </div>
+</section>
+
+<section id="brawl">
+ <div class="w">
+  <h2>Brawlytics</h2>
+  <p class="d">브롤스타즈 트로피와 전적을 보는 앱</p>
+  <p class="t" style="margin-inline:auto">SwiftUI, 아이폰과 아이패드 지원</p>
+  <a class="go" href="https://apps.apple.com/kr/app/brawlytics/id6739213360">App Store에서 보기</a>
+  <div class="two"><div class="phone"><img src="br-trophy.webp" width="478" height="943" alt="브롤러별 트로피 화면"></div><div class="phone"><img src="br-graph.webp" width="478" height="943" alt="트로피 변화 그래프 화면"></div></div>
+ </div>
+</section>
+
+<section id="rain">
+ <div class="w">
+  <div>
+   <h2>우산 이슈?</h2>
+   <p class="d">우산을 챙길지 위젯 하나로 알려주는 날씨 앱</p>
+   <p class="t">WidgetKit, WeatherKit. 5km 넘게 움직일 때만 위치를 새로 읽어 배터리 절약</p>
+   <a class="go" href="https://apps.apple.com/kr/app/%EC%9A%B0%EC%82%B0-%EC%9D%B4%EC%8A%88/id6741426996">App Store에서 보기</a>
+  </div>
+  <img class="umb" src="umb.webp" width="740" height="699" alt="">
+  <img class="hrs" src="um-hours.webp" width="439" height="235" alt="시간별 비 올 확률과 기온 화면">
+ </div>
+</section>
+
+<section id="more">
+ <article id="ix"><div><h3>Infixel</h3><p>사진을 올리고 실시간 순위를 보는 앱</p><p>WebSocket, Node.js, MySQL</p><a class="go" href="https://apps.apple.com/kr/app/infixel/id6711351058">App Store</a></div><img src="ix-album.webp" width="640" height="1002" alt="Infixel 앨범 화면"></article>
+ <article id="ss"><div><h3>SleepStory</h3><p>수면 기록을 짧은 이야기로 바꿔 주는 앱</p><p>HealthKit</p><a class="go" href="https://apps.apple.com/kr/app/sleepstory/id6740916561">App Store</a></div><img src="ss-story.webp" width="600" height="857" alt="SleepStory 수면 기록 화면"></article>
+ <article id="eg"><div><h3>에겐남? 테토녀?</h3><p>질문에 답하면 성향을 알려주는 테스트 앱</p><a class="go" href="https://apps.apple.com/kr/app/%EC%97%90%EA%B2%90%EB%82%A8-%ED%85%8C%ED%86%A0%EB%85%80/id6747823183">App Store</a></div><img src="eg-result.webp" width="477" height="690" alt="성향 테스트 결과 화면"></article>
+</section>
+
+<section id="work">
+ <div class="w">
+  <h2>경력과 활동</h2>
+  <ul>
+   <li><time>2025.11 ~ 지금</time><b>앱 개발 회사, iOS 전담</b><p>1년 동안 프로젝트 16개 참여</p></li>
+   <li><time>2024.04 ~ 2025.10</time><b>개인 앱 개발</b><p>앱 6개를 App Store에 출시</p></li>
+   <li><time>2022.09 ~ 2024.04</time><b>리안, iOS 엔지니어</b></li>
+   <li><time>2025.07</time><b>LetUsGo 해커톤 대상</b><p>온디바이스 AI 연애 코칭 앱 Zeta, 팀 참가</p></li>
+   <li><time>2025.04</time><b><a href="https://github.com/SwifterSwift/SwifterSwift/pull/1234">SwifterSwift 오픈소스 기여</a></b><p>UIView 확장 기능 추가, 본 저장소에 반영</p></li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<footer><div class="w" id="links">
+ <a href="mailto:sangjincha719@gmail.com"><span>이메일<small>sangjincha719@gmail.com</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="#111" stroke-width="3.4"/></svg></a>
+ <a href="https://github.com/SsangG77">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="#111" stroke-width="3.4"/></svg></a>
+ <a href="https://ssangg77.github.io/">개발 블로그<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="#111" stroke-width="3.4"/></svg></a>
+ <a href="https://apps.apple.com/kr/developer/sangjin-cha/id1770055395">App Store<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="#111" stroke-width="3.4"/></svg></a>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const apps=[['waito','waito','Waito'],['token','ti','Token Island'],['mind','nm','Notion Mind'],['brawl','br','Brawlytics'],['rain','um','우산 이슈?'],['ix','ix','Infixel'],['ss','ss','SleepStory'],['eg','eg','에겐남?']];
+const cells=apps.map(([id,ic,n])=>[id,`<img src="i-${ic}.webp" width="256" height="256" alt=""><span>${n}</span>`]);
+$('apps').innerHTML=cells.map(([id,h])=>`<a href="#${id}">${h}</a>`).join('');
+$('isleList').innerHTML=cells.map(([id,h])=>`<li><a href="#${id}">${h}</a></li>`).join('');
+
+// 부품 번호: 몸통, 앞부분, 바퀴 (Waito 앱의 카탈로그 순서)
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const truck=(b,c,w)=>[[b,0],[w,2],[c,1]].map(([n,r])=>`<i style="background-position:${(n-1)/38*100}% ${r*50}%"></i>`).join('');
+const kits=[()=>[rnd(1,18),rnd(1,12),rnd(1,12)],()=>[rnd(1,18),rnd(1,12),rnd(1,12)],()=>[rnd(19,21),rnd(13,15),rnd(13,15)],()=>[rnd(22,27),rnd(16,21),rnd(16,21)],()=>[rnd(28,33),rnd(22,27),rnd(22,27)],()=>[rnd(34,36),rnd(28,30),rnd(28,29)],()=>[rnd(37,39),rnd(31,33),rnd(30,32)]];
+$('road').innerHTML=[[1,1,1],[34,28,28],[22,16,16],[8,7,2]].map((t,i)=>`<div class="tr" style="--n:${i};animation-delay:${-20+i*5.5}s">${truck(...t)}</div>`).join('');
+let k=0;$('mix').innerHTML=truck(1,1,1);
+$('mixBtn').addEventListener('click',()=>{$('mix').innerHTML=truck(...kits[++k%kits.length]())});
+
+const isle=$('isle'),btn=$('isleBtn');
+const open=o=>{isle.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
+btn.addEventListener('click',()=>open(!isle.classList.contains('open')));
+$('isleList').addEventListener('click',()=>open(false));
+document.addEventListener('click',e=>{if(!isle.contains(e.target))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+const spots=[...apps,['work','waito','경력과 활동'],['links','waito','링크']];
+let now='';
+const track=()=>{
+ const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);
+ $('ring').setAttribute('stroke-dasharray',`${Math.min(100,p*100)} 100`);
+ let s=['home','waito','차상진'];
+ for(const a of spots){const r=$(a[0]).getBoundingClientRect();if(r.top<innerHeight*.45&&r.bottom>0)s=a}
+ if(s[0]!==now){now=s[0];$('isleName').textContent=s[2];$('isleImg').src=`i-${s[1]}.webp`}
+};
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
+}
+</script>
+</body>
+</html>
