@@ -23,6 +23,9 @@ p{text-wrap:pretty}
 .d{text-wrap:balance;font-size:clamp(18px,2.2vw,22px);line-height:1.45;font-weight:600;margin-top:14px;max-width:24em}
 .t{font-size:15px;margin-top:20px;max-width:30em}
 .go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:22px;border-radius:99px;background:#111;color:#fff;font-weight:700;text-decoration:none}
+.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lk .go{margin-top:0}
+.in{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid;border-radius:99px;font-weight:700;text-decoration:none}
 .phone{border:9px solid #0a0a0a;border-radius:44px;overflow:hidden;background:#0a0a0a}
 .phone img{width:100%}
 .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em;font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1.1;letter-spacing:-.03em;margin-top:28px}
@@ -84,6 +87,7 @@ h1{font-size:clamp(88px,27vw,230px);line-height:.95;font-weight:800;letter-spaci
 /* Notion Mind */
 #mind{background:#66a2f3;padding:76px 0 84px}
 #mind .w{display:grid;gap:44px}
+#mind .in{border-radius:14px}#brawl .lk{justify-content:center}
 #mind .go{border-radius:14px;box-shadow:0 5px 0 #fff}
 #mind .pic img{width:min(100%,540px);margin:0 auto;border:8px solid #000;border-radius:34px;background:#000}
 
@@ -169,7 +173,7 @@ footer small{display:block;font-size:17px;line-height:1.4;font-weight:600;letter
    <p class="d">택배가 어디쯤인지 잠금화면과 다이나믹 아일랜드에 띄우는 앱</p>
    <p class="big"><s>3시간</s> 10분 이내</p><p class="cap">배송 알림 지연 시간</p>
    <p class="t">SwiftUI, ActivityKit, WidgetKit, StoreKit 2<br>서버는 Node.js, TypeScript, SQLite</p>
-   <a class="go" href="https://apps.apple.com/kr/app/waito-%ED%83%9D%EB%B0%B0%EC%A1%B0%ED%9A%8C-%EB%B0%B0%EC%86%A1%EC%A1%B0%ED%9A%8C-%EC%B6%94%EC%A0%81/id6767759105">App Store에서 보기</a>
+   <div class="lk"><a class="go" href="https://apps.apple.com/kr/app/waito-%ED%83%9D%EB%B0%B0%EC%A1%B0%ED%9A%8C-%EB%B0%B0%EC%86%A1%EC%A1%B0%ED%9A%8C-%EC%B6%94%EC%A0%81/id6767759105">App Store에서 보기</a><a class="in" href="https://ssangg77.github.io/Waito/">소개 페이지</a></div>
   </div>
   <div class="mix"><div class="px" id="mix" role="img" aria-label="앱에 들어 있는 픽셀 트럭"></div><button id="mixBtn">트럭 섞기</button><p>2만 가지 넘는 조합, 앱에 실제로 있는 부품</p></div>
  </div>
@@ -184,6 +188,7 @@ footer small{display:block;font-size:17px;line-height:1.4;font-weight:600;letter
    <h2 style="margin-top:16px">Token Island</h2>
    <p class="d">AI 사용 한도가 얼마나 남았는지 다이나믹 아일랜드에 띄우는 앱</p>
    <p class="t">Claude, Gemini, Codex, Grok, Cursor 지원</p>
+   <div class="lk"><a class="go" href="https://token-island.com/ko/">소개 페이지</a></div>
   </div>
   <div class="phone"><img src="ti-usage.webp" width="414" height="858" alt="Token Island 사용량 화면"></div>
  </div>
@@ -196,7 +201,7 @@ footer small{display:block;font-size:17px;line-height:1.4;font-weight:600;letter
    <p class="d">Notion 데이터베이스의 연결을 그래프로 펼쳐 보는 앱</p>
    <p class="big"><s>2.3초</s> 1.2초</p><p class="cap">첫 화면 불러오는 시간</p>
    <p class="t">UIKit, RxSwift, 클린 아키텍처</p>
-   <a class="go" href="https://apps.apple.com/kr/app/notion-mind/id6744064353">App Store에서 보기</a>
+   <div class="lk"><a class="go" href="https://apps.apple.com/kr/app/notion-mind/id6744064353">App Store에서 보기</a><a class="in" href="https://notion-mind.com">소개 페이지</a></div>
   </div>
   <div class="pic"><img src="nm-up2.webp" width="860" height="975" alt="Notion 페이지가 선으로 이어진 그래프 화면"></div>
  </div>
@@ -207,7 +212,7 @@ footer small{display:block;font-size:17px;line-height:1.4;font-weight:600;letter
   <h2>Brawlytics</h2>
   <p class="d">브롤스타즈 트로피와 전적을 보는 앱</p>
   <p class="t" style="margin-inline:auto">SwiftUI, 아이폰과 아이패드 지원</p>
-  <a class="go" href="https://apps.apple.com/kr/app/brawlytics/id6739213360">App Store에서 보기</a>
+  <div class="lk"><a class="go" href="https://apps.apple.com/kr/app/brawlytics/id6739213360">App Store에서 보기</a><a class="in" href="https://github.com/SsangG77/brawlytics">GitHub 소개</a></div>
   <div class="two"><div class="phone"><img src="br-trophy.webp" width="478" height="943" alt="브롤러별 트로피 화면"></div><div class="phone"><img src="br-graph.webp" width="478" height="943" alt="트로피 변화 그래프 화면"></div></div>
  </div>
 </section>
@@ -218,7 +223,7 @@ footer small{display:block;font-size:17px;line-height:1.4;font-weight:600;letter
    <h2>우산 이슈?</h2>
    <p class="d">우산을 챙길지 위젯 하나로 알려주는 날씨 앱</p>
    <p class="t">WidgetKit, WeatherKit. 5km 넘게 움직일 때만 위치를 새로 읽어 배터리 절약</p>
-   <a class="go" href="https://apps.apple.com/kr/app/%EC%9A%B0%EC%82%B0-%EC%9D%B4%EC%8A%88/id6741426996">App Store에서 보기</a>
+   <div class="lk"><a class="go" href="https://apps.apple.com/kr/app/%EC%9A%B0%EC%82%B0-%EC%9D%B4%EC%8A%88/id6741426996">App Store에서 보기</a><a class="in" href="https://github.com/SsangG77/umbrellaIssue">GitHub 소개</a></div>
   </div>
   <img class="umb" src="umb.webp" width="740" height="699" alt="">
   <img class="hrs" src="um-hours.webp" width="439" height="235" alt="시간별 비 올 확률과 기온 화면">
@@ -226,8 +231,8 @@ footer small{display:block;font-size:17px;line-height:1.4;font-weight:600;letter
 </section>
 
 <section id="more">
- <article id="ix"><div><h3>Infixel</h3><p>사진을 올리고 실시간 순위를 보는 앱</p><p>WebSocket, Node.js, MySQL</p><a class="go" href="https://apps.apple.com/kr/app/infixel/id6711351058">App Store</a></div><img src="ix-album.webp" width="640" height="1002" alt="Infixel 앨범 화면"></article>
- <article id="ss"><div><h3>SleepStory</h3><p>수면 기록을 짧은 이야기로 바꿔 주는 앱</p><p>HealthKit</p><a class="go" href="https://apps.apple.com/kr/app/sleepstory/id6740916561">App Store</a></div><img src="ss-story.webp" width="600" height="857" alt="SleepStory 수면 기록 화면"></article>
+ <article id="ix"><div><h3>Infixel</h3><p>사진을 올리고 실시간 순위를 보는 앱</p><p>WebSocket, Node.js, MySQL</p><div class="lk"><a class="go" href="https://apps.apple.com/kr/app/infixel/id6711351058">App Store</a><a class="in" href="https://github.com/SsangG77/Infixel_ios">GitHub 소개</a></div></div><img src="ix-album.webp" width="640" height="1002" alt="Infixel 앨범 화면"></article>
+ <article id="ss"><div><h3>SleepStory</h3><p>수면 기록을 짧은 이야기로 바꿔 주는 앱</p><p>HealthKit</p><div class="lk"><a class="go" href="https://apps.apple.com/kr/app/sleepstory/id6740916561">App Store</a><a class="in" href="https://github.com/SsangG77/sleep_story">GitHub 소개</a></div></div><img src="ss-story.webp" width="600" height="857" alt="SleepStory 수면 기록 화면"></article>
  <article id="eg"><div><h3>에겐남? 테토녀?</h3><p>질문에 답하면 성향을 알려주는 테스트 앱</p><a class="go" href="https://apps.apple.com/kr/app/%EC%97%90%EA%B2%90%EB%82%A8-%ED%85%8C%ED%86%A0%EB%85%80/id6747823183">App Store</a></div><img src="eg-result.webp" width="477" height="690" alt="성향 테스트 결과 화면"></article>
 </section>
 
